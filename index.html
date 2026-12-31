@@ -477,6 +477,108 @@
       animation: party2 1s infinite;
       color: #212121;
     }
+
+    #info-btn {
+      position: fixed;
+      left: 12px;
+      bottom: 12px;
+      z-index: 10;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(33, 33, 33, 0.55);
+      color: rgba(255, 255, 255, 0.75);
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 22px;
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    #info-btn:hover,
+    #info-btn:focus-visible {
+      background: rgba(33, 33, 33, 0.85);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.7);
+      outline: none;
+    }
+
+    #info-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      touch-action: manipulation;
+    }
+
+    #info-modal.open {
+      display: flex;
+    }
+
+    #info-card {
+      position: relative;
+      max-width: 420px;
+      width: 100%;
+      background: #2b2b2b;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-family: "Product Sans", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      user-select: text;
+      touch-action: auto;
+    }
+
+    #info-card p {
+      margin: 0 0 10px;
+    }
+
+    #info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    #info-card a {
+      color: #7db5e8;
+      text-decoration: none;
+    }
+
+    #info-card a:hover,
+    #info-card a:focus-visible {
+      text-decoration: underline;
+    }
+
+    #info-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 6px;
+      touch-action: manipulation;
+    }
+
+    #info-close:hover,
+    #info-close:focus-visible {
+      color: #ffffff;
+      outline: none;
+    }
   </style>
 
   <script>
@@ -484,6 +586,22 @@
       let elem = e.currentTarget;
       elem.dataset.mode = ((elem.dataset.mode | 0) + 1) % 3;
     }
+
+    function openInfo(e) {
+      e.stopPropagation();
+      document.getElementById("info-modal").classList.add("open");
+    }
+
+    function closeInfo(e) {
+      if (e) e.stopPropagation();
+      document.getElementById("info-modal").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeInfo();
+      }
+    });
   </script>
 </head>
 
@@ -493,6 +611,16 @@
     <li style="font-size: 35vw;">Come Here</li>
     <li style="font-size: 25vw;">Plug in Ethernet</li>
   </ul>
+
+  <button id="info-btn" type="button" aria-label="About FTA Sign" onclick="openInfo(event)">i</button>
+
+  <div id="info-modal" role="dialog" aria-modal="true" aria-label="About FTA Sign" onclick="closeInfo(event)">
+    <div id="info-card" onclick="event.stopPropagation()">
+      <button id="info-close" type="button" aria-label="Close" onclick="closeInfo(event)">&times;</button>
+      <p>Originally developed by <a href="https://github.com/eforbes" target="_blank" rel="noopener noreferrer">Evan Forbes</a></p>
+      <p>Currently developed by <a href="https://github.com/FletcherS7" target="_blank" rel="noopener noreferrer">Fletcher Salesky</a> and <a href="https://github.com/ithompson" target="_blank" rel="noopener noreferrer">Ian Thompson</a></p>
+    </div>
+  </div>
 </body>
 
 </html>
